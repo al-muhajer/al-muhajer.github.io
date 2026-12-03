@@ -1,6 +1,6 @@
 {
   "slug": "al-muhajer",
-  "site_url": "https://al-muhajer.github.io/",
+  "site_url": "https://al-muhajer.pages.dev/",
   "name": "Al Muhajer Restaurant",
   "short": "Al Muhajer",
   "legal": "Al Muhajer Restaurant Mandi and Madbhi LLC",
@@ -60,5 +60,8 @@
   "store_key": "almuhajer",
   "pos_app_name": "Muhajer POS",
   "email": "owner@almuhajer.ae",
+  "old_hosts": [
+    "al-muhajer.github.io"
+  ],
   "vapid_public": "BECShiQZ5nYjU9DmDN2ppX39bmrhvM7ePzxSqfNU_KjVaN4fAQ5mePOJEgWqyQ4E8KAyALf5_gIWEeL7BBeyTnA"
 }
