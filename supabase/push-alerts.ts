@@ -63,11 +63,15 @@ function computeEvents(webRows, docRows, now) {
 
 // ---- Edge Function: called every 30 seconds by the database (and right away when a website order arrives) ----
 const URL0 = Deno.env.get("SUPABASE_URL")!;
-const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-const H: Record<string, string> = {apikey: KEY, "Content-Type": "application/json"};
-if (KEY.startsWith("eyJ")) H.Authorization = "Bearer " + KEY;
+// server keys are supplied by Supabase automatically (new "secret" key first, then the legacy service_role key)
+const KEYS: string[] = [];
+try { const j = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "null"); const v = !j ? null : typeof j === "string" ? j : Array.isArray(j) ? j[0] : (j.default || Object.values(j)[0]); if (v) KEYS.push(String(v)); } catch (_) {}
+if (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) KEYS.push(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"));
+let ki = 0;
+const hdr = () => { const k = KEYS[ki] || ""; const h: Record<string, string> = {apikey: k, "Content-Type": "application/json"}; if (k.startsWith("eyJ")) h.Authorization = "Bearer " + k; return h; };
 async function rest(path: string, init: RequestInit = {}) {
-  const r = await fetch(URL0 + "/rest/v1/" + path, {...init, headers: {...H, ...(init.headers as Record<string, string> || {})}});
+  let r = await fetch(URL0 + "/rest/v1/" + path, {...init, headers: {...hdr(), ...(init.headers as Record<string, string> || {})}});
+  while ((r.status === 401 || r.status === 403) && ki < KEYS.length - 1) { ki++; r = await fetch(URL0 + "/rest/v1/" + path, {...init, headers: {...hdr(), ...(init.headers as Record<string, string> || {})}}); }
   if (!r.ok) throw new Error(path.split("?")[0] + " " + r.status + " " + (await r.text()).slice(0, 200));
   const t = await r.text(); return t ? JSON.parse(t) : null;
 }
