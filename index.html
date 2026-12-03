@@ -178,6 +178,43 @@ textarea.fld{resize:vertical;min-height:60px;font-family:inherit}
 .toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-160%);visibility:hidden;max-width:min(92vw,460px);text-align:center;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:120;transition:transform .3s,visibility 0s .3s;font-size:14px;line-height:1.35}
 .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .3s,visibility 0s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+
+/* order tracking */
+#trkBar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:60;width:min(520px,calc(100vw - 20px));display:none;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--saffron);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);color:var(--ink);text-align:left}
+#trkBar.show{display:flex}
+#trkBar .ic{font-size:24px;flex:none}
+#trkBar .tx{flex:1;min-width:0}
+#trkBar .tx b{display:block;font-size:15px}
+#trkBar .tx span{color:var(--mute);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trkBar .go{flex:none;background:var(--saffron);color:#2a1a00;font-weight:800;border-radius:10px;padding:8px 12px}
+#trkBar .x{flex:none;color:var(--mute);font-size:18px;padding:4px 6px}
+#trk{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+#trk.show{display:flex}
+#trk .box{background:var(--bg2);width:min(560px,100vw);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px;color:var(--ink)}
+@media(min-width:700px){#trk{align-items:center}#trk .box{border-radius:22px}}
+#trk .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#trk .hd h3{margin:0;font-size:20px}
+#trk .hd button{width:36px;height:36px;border-radius:50%;background:var(--card);color:var(--ink);font-size:18px}
+#trk .now{margin:14px 0 6px;padding:14px;border-radius:16px;background:var(--card);display:flex;gap:12px;align-items:center}
+#trk .now .ic{font-size:38px}
+#trk .now b{font-size:18px;display:block}
+#trk .now span{color:var(--mute);font-size:14px}
+#trk .steps{list-style:none;margin:12px 0;padding:0}
+#trk .steps li{display:flex;gap:12px;align-items:flex-start;padding:6px 0;color:var(--mute);position:relative}
+#trk .steps li .d{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;background:var(--bg2);z-index:1}
+#trk .steps li:not(:last-child)::after{content:"";position:absolute;left:12px;top:32px;bottom:-6px;width:2px;background:var(--line)}
+#trk .steps li.ok{color:var(--ink)}
+#trk .steps li.ok .d{background:var(--ok);border-color:var(--ok);color:#06210f}
+#trk .steps li.ok:not(:last-child)::after{background:var(--ok)}
+#trk .steps li.cur .d{border-color:var(--saffron);box-shadow:0 0 0 4px rgba(245,181,68,.25)}
+#trk .steps li.cur{color:var(--ink);font-weight:800}
+#trk .steps small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+#trk .bad{background:rgba(226,48,42,.12);border:1px solid var(--ember);color:#ffd2cc}
+#trk .its{font-size:14px;color:var(--mute);margin:10px 0 0;padding:12px;border-radius:12px;background:var(--card)}
+#trk .its div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+#trk .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#trk .acts a,#trk .acts button{flex:1 1 140px;text-align:center;justify-content:center;padding:12px;border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;display:flex;gap:8px;align-items:center}
+#trk .upd{color:var(--mute);font-size:12px;text-align:center;margin-top:10px}
 </style>
 </head>
 <body>
@@ -421,7 +458,8 @@ $("#send").onclick=async()=>{
   const msg = L.join("\n");
   const viaWA = () => window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
   if (!sb) { btn.disabled=false; btn.innerHTML="✅ Send order"; viaWA(); return; }
-  const payload = {mode, name, phone, addr, loc: pin, table, note, total: total(), items: Object.values(cart).map(c => { const o = c.it.opts[c.opt]; return {mid: c.it.id, name: c.it.en, opt: o[0] || "Regular", price: o[1], qty: c.qty}; })};
+  const track = newTrack();
+  const payload = {track, mode, name, phone, addr, loc: pin, table, note, total: total(), items: Object.values(cart).map(c => { const o = c.it.opts[c.opt]; return {mid: c.it.id, name: c.it.en, opt: o[0] || "Regular", price: o[1], qty: c.qty}; })};
   let res;
   try { res = await Promise.race([sb.from("web_orders").insert({data: payload}), new Promise(r => setTimeout(() => r({error: {message: "timeout"}}), 15000))]); }
   catch (e) { res = {error: e || {message: "network"}}; }
@@ -436,8 +474,11 @@ $("#send").onclick=async()=>{
   $(".sh-b:not(#doneBox)").style.display = "none"; dn.style.display = "";
   dn.innerHTML = `<div class="done"><div class="big">✅</div><h3>Order received!</h3><p>The restaurant has your order and will prepare it now.</p><p>Total: <b>AED ${payload.total}</b> · ${mode === "Delivery" ? "cash on delivery" : "pay at the restaurant"}${table ? " · Table " + esc(table) : ""}</p><p>We will call ${esc(phone)} if we need anything.</p><a class="lnk" style="justify-content:center;margin-top:12px" href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener">💬 Chat with us on WhatsApp</a></div>`;
   $(".sh-f").style.display = "none";
-  dn.insertAdjacentHTML("beforeend", `<button class="wa" style="margin-top:14px" id="newOrder">🍽️ Order something else</button>`);
+  saveTrack({t: track, at: Date.now(), total: payload.total, mode});
+  dn.insertAdjacentHTML("beforeend", `<button class="wa" style="margin-top:14px;background:var(--saffron);color:#2a1a00" id="trackNow">📍 Track your order</button><button class="lnk" style="width:100%;justify-content:center;margin-top:10px" id="newOrder">🍽️ Order something else</button>`);
+  $("#trackNow").onclick = () => { closeSheet(); setTimeout(() => openTrack(track), 360); };
   $("#newOrder").onclick = () => { closeSheet(); };
+  setTimeout(trackBarTick, 1500);
 };
 
 // cloud: orders go straight to the restaurant POS; prices and sold-out follow the POS menu
@@ -475,6 +516,100 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 window.addEventListener("load", initCloud);
 setInterval(() => { if (!document.hidden) refreshMenu(true); }, 120000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshMenu(); });
+
+
+// ---------- order tracking (no login: each order has a long secret code that only this phone knows) ----------
+function newTrack() { const a = new Uint8Array(18); crypto.getRandomValues(a); return btoa(String.fromCharCode(...a)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+const okTrack = t => /^[A-Za-z0-9_-]{20,64}$/.test(t || "");
+function trackList() { try { const L = JSON.parse(localStorage.getItem("am_track") || "[]"); return Array.isArray(L) ? L.filter(x => x && okTrack(x.t) && Date.now() - x.at < 3 * 864e5) : []; } catch (e) { return []; } }
+function saveTrack(x) { try { const L = trackList().filter(y => y.t !== x.t); L.unshift(x); localStorage.setItem("am_track", JSON.stringify(L.slice(0, 5))); } catch (e) {} }
+function hideTrack(t) { try { const L = trackList(); const y = L.find(z => z.t === t); if (y) { y.hidden = true; localStorage.setItem("am_track", JSON.stringify(L)); } } catch (e) {} }
+const TRK = {t: "", d: null, timer: 0, at: 0};
+const tTime = ms => ms ? new Date(+ms).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : "";
+const FINAL = s => s === "done" || s === "cancelled";
+function trkSteps(d) {
+  const ty = d.type === "delivery" ? "delivery" : d.type === "table" ? "table" : "pickup";
+  const S = [["sent", "📨", "Order sent", d.created], ["open", "👨‍🍳", "Confirmed – being cooked", d.accepted]];
+  if (ty === "delivery") S.push(["ready", "📦", "Packed and ready", d.readyAt], ["out", "🛵", "On the way" + (d.driver ? " with " + d.driver : ""), d.outAt], ["done", "🎉", "Delivered", d.closed]);
+  else if (ty === "table") S.push(["ready", "🍽️", "Served at your table", d.readyAt], ["done", "✅", "Paid – thank you!", d.closed]);
+  else S.push(["ready", "📦", "Ready – please collect it", d.readyAt], ["done", "✅", "Collected – enjoy!", d.closed]);
+  const rank = {sent: 0, new: 0, sched: 0, open: 1, ready: 2, out: 3, done: 9}[d.status] ?? 0;
+  const pos = {sent: 0, open: 1, ready: 2, out: 3, done: 9};
+  const L = S.map(([k, ic, l, t]) => ({k, ic, l, t, ok: pos[k] <= rank, cur: false}));
+  const last = L.map(x => x.ok).lastIndexOf(true); if (last >= 0) L[last].cur = true;
+  return L;
+}
+function trkNow(d) {
+  const del = d.type === "delivery", pick = d.type !== "delivery" && d.type !== "table";
+  if (d.status === "cancelled") return ["❌", "Sorry, we could not take this order", d.reason ? "Reason: " + d.reason : "Please call us for details."];
+  if (d.status === "sent" || d.status === "new") return ["⏳", "Waiting for the restaurant to confirm", "This usually takes a minute or two."];
+  if (d.status === "sched") return ["📅", "Scheduled", d.schedAt ? "We will start cooking before " + new Date(+d.schedAt).toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"}) : ""];
+  if (d.status === "open") return ["👨‍🍳", "Your food is being cooked", del && d.eta ? "Expected at your door around " + tTime(d.eta) : pick && d.eta ? "Ready around " + tTime(d.eta) : ""];
+  if (d.status === "ready") return del ? ["📦", "Packed – waiting for the driver", d.eta ? "Expected around " + tTime(d.eta) : ""] : d.type === "table" ? ["🍽️", "Served – enjoy your meal", ""] : ["📦", "Ready – please collect it", "Show order #" + (d.no || "") + " at the counter"];
+  if (d.status === "out") return ["🛵", "On the way" + (d.driver ? " – " + d.driver : ""), d.eta ? "Expected around " + tTime(d.eta) : ""];
+  if (d.status === "done") return ["🎉", del ? "Delivered – enjoy your meal!" : d.type === "table" ? "Paid – thank you!" : "Collected – enjoy!", "Thank you for ordering from Al Muhajer"];
+  return ["📨", "Order sent", ""];
+}
+function renderTrack() {
+  const box = $("#trk .box"), d = TRK.d;
+  if (!box) return;
+  if (!d) { box.innerHTML = `<div class="hd"><h3>Your order</h3><button data-x>✕</button></div><div class="now"><div class="ic">⏳</div><div><b>${TRK.err ? "We could not find this order" : "Loading…"}</b><span>${TRK.err ? "Check the link, or call us on 058 181 5609." : ""}</span></div></div>`; return; }
+  const [ic, big, small] = trkNow(d), bad = d.status === "cancelled";
+  const steps = bad ? "" : `<ul class="steps">${trkSteps(d).map(x => `<li class="${x.ok ? "ok" : ""} ${x.cur && !FINAL(d.status) ? "cur" : ""}"><span class="d">${x.ok ? "✓" : ""}</span><div>${x.ic} ${esc(x.l)}${x.ok && x.t ? `<small>${tTime(x.t)}</small>` : ""}</div></li>`).join("")}</ul>`;
+  const its = (Array.isArray(d.items) ? d.items : []).slice(0, 30).map(i => `<div><span>${esc(String(i.q ?? ""))} × ${esc(String(i.n ?? ""))}${i.o && i.o !== "Regular" ? " (" + esc(String(i.o)) + ")" : ""}</span></div>`).join("");
+  box.innerHTML = `<div class="hd"><h3>Order ${d.no ? "#" + esc(String(d.no)) : ""}</h3><button data-x aria-label="Close">✕</button></div>
+    <div class="now ${bad ? "bad" : ""}"><div class="ic">${ic}</div><div><b>${esc(big)}</b><span>${esc(small)}</span></div></div>${steps}
+    <div class="its">${its}<div style="margin-top:6px;color:var(--ink)"><b>Total</b><b>AED ${esc(String(d.total ?? ""))}</b></div></div>
+    <div class="acts"><a href="tel:0581815609">📞 Call us</a><a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener">💬 WhatsApp</a>${navigator.share ? `<button data-share>🔗 Share link</button>` : ""}</div>
+    <div class="upd">${FINAL(d.status) ? "" : "Updates by itself · last checked " + tTime(TRK.at)}</div>`;
+}
+async function fetchTrack(t) {
+  if (!sb) initCloud();
+  if (!sb || !okTrack(t)) return null;
+  try { const {data, error} = await sb.rpc("track_order", {t}); if (error) return undefined; return data || null; } catch (e) { return undefined; }
+}
+async function pollTrack() {
+  clearTimeout(TRK.timer);
+  if (!TRK.t || !$("#trk").classList.contains("show")) return;
+  const d = await fetchTrack(TRK.t);
+  if (d === null) { TRK.err = true; if (!TRK.d) renderTrack(); }
+  else if (d) { TRK.d = d; TRK.err = false; TRK.at = Date.now(); renderTrack(); }
+  if (!TRK.d || !FINAL(TRK.d.status)) TRK.timer = setTimeout(pollTrack, document.hidden ? 30000 : 8000);
+}
+function openTrack(t) {
+  if (!okTrack(t)) return;
+  let el = $("#trk");
+  if (!el) {
+    el = document.createElement("div"); el.id = "trk"; el.innerHTML = `<div class="box" role="dialog" aria-label="Order tracking"></div>`; document.body.appendChild(el);
+    el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-x]")) closeTrack(); if (e.target.closest("[data-share]")) navigator.share({title: "My Al Muhajer order", url: location.origin + location.pathname + "#t=" + TRK.t}).catch(() => {}); });
+  }
+  if (TRK.t !== t) { TRK.t = t; TRK.d = null; TRK.err = false; }
+  el.classList.add("show"); document.body.style.overflow = "hidden"; { const bar = $("#trkBar"); if (bar) bar.classList.remove("show"); } renderTrack(); pollTrack();
+  try { history.pushState({trk: 1}, ""); } catch (e) {}
+}
+function closeTrack(fromBack) { const el = $("#trk"); if (!el || !el.classList.contains("show")) return; el.classList.remove("show"); document.body.style.overflow = ""; clearTimeout(TRK.timer); trackBarTick(); if (fromBack !== true) { try { if (history.state && history.state.trk) history.back(); } catch (e) {} } }
+window.addEventListener("popstate", () => { const el = $("#trk"); if (el && el.classList.contains("show")) closeTrack(true); });
+// small bar at the top while an order is still going
+let barT = 0;
+async function trackBarTick() {
+  clearTimeout(barT);
+  const L = trackList().filter(x => !x.hidden && Date.now() - x.at < 864e5).slice(0, 3);
+  let bar = $("#trkBar");
+  if (!L.length) { if (bar) bar.classList.remove("show"); return; }
+  let best = null;
+  for (const x of L) { const d = await fetchTrack(x.t); if (d && (!FINAL(d.status) || Date.now() - (+(d.closed || d.cancelAt || 0)) < 2 * 3600e3)) { best = {x, d}; break; } }
+  if (!bar) { bar = document.createElement("div"); bar.id = "trkBar"; document.body.appendChild(bar);
+    bar.addEventListener("click", e => { const t = bar.dataset.t; if (e.target.closest(".x")) { hideTrack(t); bar.classList.remove("show"); return; } openTrack(t); }); }
+  if (!best || ($("#trk") && $("#trk").classList.contains("show"))) { bar.classList.remove("show"); if (best) barT = setTimeout(trackBarTick, 15000); return; }
+  const [ic, big] = trkNow(best.d);
+  bar.dataset.t = best.x.t;
+  bar.innerHTML = `<span class="ic">${ic}</span><span class="tx"><b>Your order ${best.d.no ? "#" + esc(String(best.d.no)) : ""}</b><span>${esc(big)}</span></span><button class="go">Track</button><button class="x" aria-label="Hide">✕</button>`;
+  bar.classList.add("show");
+  if (!FINAL(best.d.status)) barT = setTimeout(trackBarTick, document.hidden ? 60000 : 15000);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if ($("#trk") && $("#trk").classList.contains("show")) pollTrack(); else trackBarTick(); } });
+function trackFromLink() { const m = /[#&]t=([A-Za-z0-9_-]{20,64})/.exec(location.hash); if (m) { if (!trackList().some(x => x.t === m[1])) saveTrack({t: m[1], at: Date.now()}); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} setTimeout(() => openTrack(m[1]), 300); } else setTimeout(trackBarTick, 1200); }
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", trackFromLink); else trackFromLink();
 
 // search
 const normQ = t => t.replace(/[ىي]/g, "ي").replace(/[أإآا]/g, "ا").replace(/ة/g, "ه").replace(/[\u064B-\u0652]/g, "");
