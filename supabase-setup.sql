@@ -119,6 +119,7 @@ update auth.users
 set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"staff": true}'::jsonb
 where email like '%@almuhajer.staff';
 
+
 -- ===== included update: tracking + indexes =====
 -- Al Muhajer – update: customer order tracking + speed for years of data
 -- Run once in Supabase → SQL Editor. Safe to run again.
