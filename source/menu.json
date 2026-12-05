@@ -93,6 +93,126 @@
    ]
   },
   {
+   "id": "quarter",
+   "en": "Quarter Portion",
+   "ar": "ربع دجاج",
+   "icon": "🍗",
+   "items": [
+    {
+     "en": "Mandi Leg",
+     "ar": "ربع مندي فخذ",
+     "opts": [
+      [
+       "Regular",
+       16
+      ]
+     ],
+     "photo": "chicken-mandi",
+     "emoji": null,
+     "desc": "Quarter chicken mandi · leg",
+     "tag": ""
+    },
+    {
+     "en": "Mandi Chest",
+     "ar": "ربع مندي صدر",
+     "opts": [
+      [
+       "Regular",
+       18
+      ]
+     ],
+     "photo": "chicken-mandi",
+     "emoji": null,
+     "desc": "Quarter chicken mandi · chest",
+     "tag": ""
+    },
+    {
+     "en": "Al Faham Leg",
+     "ar": "ربع فحم فخذ",
+     "opts": [
+      [
+       "Regular",
+       17
+      ]
+     ],
+     "photo": "faham-mandi",
+     "emoji": null,
+     "desc": "Quarter charcoal chicken · leg",
+     "tag": ""
+    },
+    {
+     "en": "Al Faham Chest",
+     "ar": "ربع فحم صدر",
+     "opts": [
+      [
+       "Regular",
+       19
+      ]
+     ],
+     "photo": "faham-mandi",
+     "emoji": null,
+     "desc": "Quarter charcoal chicken · chest",
+     "tag": ""
+    },
+    {
+     "en": "Haneeth Leg",
+     "ar": "ربع حنيذ فخذ",
+     "opts": [
+      [
+       "Regular",
+       17
+      ]
+     ],
+     "photo": "chicken-haneeth",
+     "emoji": null,
+     "desc": "Quarter chicken haneeth · leg",
+     "tag": ""
+    },
+    {
+     "en": "Haneeth Chest",
+     "ar": "ربع حنيذ صدر",
+     "opts": [
+      [
+       "Regular",
+       19
+      ]
+     ],
+     "photo": "chicken-haneeth",
+     "emoji": null,
+     "desc": "Quarter chicken haneeth · chest",
+     "tag": ""
+    },
+    {
+     "en": "Madbhi Chest",
+     "ar": "ربع مظبي صدر",
+     "opts": [
+      [
+       "Regular",
+       19
+      ]
+     ],
+     "photo": "chicken-madbhi",
+     "emoji": null,
+     "desc": "Quarter chicken madbhi · chest",
+     "tag": ""
+    },
+    {
+     "en": "Madfoon Chest",
+     "ar": "ربع مدفون صدر",
+     "opts": [
+      [
+       "Regular",
+       19
+      ]
+     ],
+     "photo": "chicken-madfoon",
+     "emoji": null,
+     "desc": "Quarter chicken madfoon · chest",
+     "tag": ""
+    }
+   ]
+  },
+  {
    "id": "lamb",
    "en": "Special Lamb",
    "ar": "لحوم المهاجر الخاصة",
