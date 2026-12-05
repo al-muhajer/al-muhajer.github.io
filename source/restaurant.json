@@ -1,67 +1,69 @@
 {
-  "slug": "al-muhajer",
-  "site_url": "https://al-muhajer.pages.dev/",
-  "name": "Al Muhajer Restaurant",
-  "short": "Al Muhajer",
-  "legal": "Al Muhajer Restaurant Mandi and Madbhi LLC",
-  "name_ar": "مطعم المهاجر للمندي و مظبي",
-  "short_ar": "مطعم المهاجر",
-  "title": "Al Muhajer Restaurant · Mandi & Grill · DIP 1 Dubai",
-  "headline_html": "Mandi <span>&amp;</span> Grill",
-  "about": "Al Muhajer Restaurant: slow-cooked mandi, stone-grilled madbhi, charcoal grills, warm kunafa and fresh juices.",
-  "seo_description": "Mandi, Madbhi, Madfoon, charcoal grills, kunafa and fresh juices. Order online for delivery or pickup. Shop 09, CEO Building, opposite Carrefour Market, DIP 1 Dubai.",
-  "og_description": "Mandi, Madbhi & grills · Delivery and pickup · DIP 1, Dubai",
-  "og_alt": "Al Muhajer Restaurant – order Mandi online",
-  "og_file": "og-image-v2.jpg",
-  "area": "DIP 1, Dubai",
-  "address_lines": [
-    "Shop No. 09, CEO Building",
-    "Opposite Carrefour Market, DIP 1, Dubai"
+ "slug": "al-muhajer",
+ "site_url": "https://al-muhajer.pages.dev/",
+ "name": "Al Muhajer Restaurant",
+ "short": "Al Muhajer",
+ "legal": "Al Muhajer Restaurant Mandi and Madbhi LLC",
+ "name_ar": "مطعم المهاجر للمندي و مظبي",
+ "short_ar": "مطعم المهاجر",
+ "title": "Al Muhajer Restaurant · Mandi & Grill · DIP 1 Dubai",
+ "headline_html": "Mandi <span>&amp;</span> Grill",
+ "about": "Al Muhajer Restaurant: slow-cooked mandi, stone-grilled madbhi, charcoal grills, warm kunafa and fresh juices.",
+ "seo_description": "Mandi, Madbhi, Madfoon, charcoal grills, kunafa and fresh juices. Order online for delivery or pickup. Shop 09, CEO Building, opposite Carrefour Market, DIP 1 Dubai.",
+ "og_description": "Mandi, Madbhi & grills · Delivery and pickup · DIP 1, Dubai",
+ "og_alt": "Al Muhajer Restaurant – order Mandi online",
+ "og_file": "og-image-v2.jpg",
+ "area": "DIP 1, Dubai",
+ "address_lines": [
+  "Shop No. 09, CEO Building",
+  "Opposite Carrefour Market, DIP 1, Dubai"
+ ],
+ "address_ar": "محل رقم ٩، مبنى CEO، مقابل كارفور ماركت، مجمع دبي للاستثمار ١",
+ "receipt_address": "Shop 09, CEO Building, DIP 1, Dubai",
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=Al+Muhajer+Restaurant+Mandi+CEO+Building+DIP+1+Dubai",
+ "phone": "0581815609",
+ "whatsapp": [
+  "0553357514",
+  "0508249491"
+ ],
+ "delivery_apps": [
+  [
+   "talabat",
+   "#ff5a00",
+   ""
   ],
-  "address_ar": "محل رقم ٩، مبنى CEO، مقابل كارفور ماركت، مجمع دبي للاستثمار ١",
-  "receipt_address": "Shop 09, CEO Building, DIP 1, Dubai",
-  "maps_url": "https://www.google.com/maps/search/?api=1&query=Al+Muhajer+Restaurant+Mandi+CEO+Building+DIP+1+Dubai",
-  "phone": "0581815609",
-  "whatsapp": [
-    "0553357514",
-    "0508249491"
+  [
+   "noon",
+   "#feee00",
+   "#222"
   ],
-  "delivery_apps": [
-    [
-      "talabat",
-      "#ff5a00",
-      ""
-    ],
-    [
-      "noon",
-      "#feee00",
-      "#222"
-    ],
-    [
-      "smiles",
-      "#7b2cbf",
-      ""
-    ],
-    [
-      "Careem",
-      "#00b140",
-      ""
-    ]
+  [
+   "smiles",
+   "#7b2cbf",
+   ""
   ],
-  "cards_accepted": true,
-  "colors": {
-    "primary": "#e2302a",
-    "primary2": "#ff6a3d",
-    "accent": "#f5b544"
-  },
-  "supabase_url": "https://zhnjjgccifucbeitynta.supabase.co",
-  "supabase_key": "sb_publishable_hqQSG5pfDutOnQgzDF0PZA_IWgwbkYQ",
-  "staff_domain": "almuhajer.staff",
-  "store_key": "almuhajer",
-  "pos_app_name": "Muhajer POS",
-  "email": "owner@almuhajer.ae",
-  "old_hosts": [
-    "al-muhajer.github.io"
-  ],
-  "vapid_public": "BECShiQZ5nYjU9DmDN2ppX39bmrhvM7ePzxSqfNU_KjVaN4fAQ5mePOJEgWqyQ4E8KAyALf5_gIWEeL7BBeyTnA"
+  [
+   "Careem",
+   "#00b140",
+   ""
+  ]
+ ],
+ "cards_accepted": true,
+ "colors": {
+  "primary": "#e2302a",
+  "primary2": "#ff6a3d",
+  "accent": "#f5b544"
+ },
+ "supabase_url": "https://zhnjjgccifucbeitynta.supabase.co",
+ "supabase_key": "sb_publishable_hqQSG5pfDutOnQgzDF0PZA_IWgwbkYQ",
+ "staff_domain": "almuhajer.staff",
+ "store_key": "almuhajer",
+ "pos_app_name": "Muhajer POS",
+ "email": "owner@almuhajer.ae",
+ "old_hosts": [
+  "al-muhajer.github.io"
+ ],
+ "vapid_public": "BECShiQZ5nYjU9DmDN2ppX39bmrhvM7ePzxSqfNU_KjVaN4fAQ5mePOJEgWqyQ4E8KAyALf5_gIWEeL7BBeyTnA",
+ "city": "Dubai",
+ "driver_areas": "DIP and JAFZA"
 }
