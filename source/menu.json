@@ -672,11 +672,19 @@
      "ar": "لحم تكا",
      "opts": [
       [
-       "Plate",
+       "Plate · Bread",
        33
       ],
       [
-       "1 KG",
+       "Plate · Rice",
+       33
+      ],
+      [
+       "1 KG · Bread",
+       89
+      ],
+      [
+       "1 KG · Rice",
        89
       ]
      ],
@@ -691,11 +699,19 @@
      "ar": "كباب لحم",
      "opts": [
       [
-       "Plate",
+       "Plate · Bread",
        33
       ],
       [
-       "1 KG",
+       "Plate · Rice",
+       33
+      ],
+      [
+       "1 KG · Bread",
+       89
+      ],
+      [
+       "1 KG · Rice",
        89
       ]
      ],
@@ -710,11 +726,19 @@
      "ar": "شيش طاووق",
      "opts": [
       [
-       "Plate",
+       "Plate · Bread",
        29
       ],
       [
-       "1 KG",
+       "Plate · Rice",
+       29
+      ],
+      [
+       "1 KG · Bread",
+       79
+      ],
+      [
+       "1 KG · Rice",
        79
       ]
      ],
@@ -729,11 +753,19 @@
      "ar": "دجاج كباب",
      "opts": [
       [
-       "Plate",
+       "Plate · Bread",
        29
       ],
       [
-       "1 KG",
+       "Plate · Rice",
+       29
+      ],
+      [
+       "1 KG · Bread",
+       79
+      ],
+      [
+       "1 KG · Rice",
        79
       ]
      ],
@@ -748,11 +780,19 @@
      "ar": "تكا بالروب",
      "opts": [
       [
-       "Plate",
+       "Plate · Bread",
        29
       ],
       [
-       "1 KG",
+       "Plate · Rice",
+       29
+      ],
+      [
+       "1 KG · Bread",
+       79
+      ],
+      [
+       "1 KG · Rice",
        79
       ]
      ],
@@ -767,7 +807,11 @@
      "ar": "مشاوي مشكلة خاصة",
      "opts": [
       [
-       "Regular",
+       "Bread",
+       39
+      ],
+      [
+       "Rice",
        39
       ]
      ],
@@ -782,11 +826,19 @@
      "ar": "ميكس جريل",
      "opts": [
       [
-       "½ KG",
+       "½ KG · Bread",
        69
       ],
       [
-       "1 KG",
+       "½ KG · Rice",
+       69
+      ],
+      [
+       "1 KG · Bread",
+       129
+      ],
+      [
+       "1 KG · Rice",
        129
       ]
      ],
@@ -1640,7 +1692,7 @@
   }
  ],
  "migration": {
-  "version": 2,
+  "version": 3,
   "move": {
    "grills7": "mandi",
    "grills8": "mandi",
@@ -1694,6 +1746,19 @@
      1
     ]
    ]
-  }
+  },
+  "price_version": 2,
+  "choices": {
+   "grills": {
+    "list": [
+     "Bread",
+     "Rice"
+    ],
+    "skip": [
+     "seafood2"
+    ]
+   }
+  },
+  "choices_version": 3
  }
 }
